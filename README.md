@@ -29,6 +29,12 @@ You can also find ready-made modules for searching certain datasets, like [Magic
 npm install sigil-sifter
 ```
 
+The Magic module needs mana-scribe as a peer dependency, so it shares your app's
+copy and sees any symbols you register with it:
+```bash
+npm install @sigil-sifter/magic mana-scribe
+```
+
 ## Usage
 
 Here’s a practical example using the Magic: the Gathering module:

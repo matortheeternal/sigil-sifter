@@ -13,13 +13,12 @@
   "scripts": {
     "prepublishOnly": "cp ../../LICENSE ."
   },
-  "dependencies": {
-    "mana-scribe": "^2.4.2"
-  },
   "peerDependencies": {
+    "mana-scribe": "^5.0.0",
     "sigil-sifter": "^1.0.0"
   },
   "devDependencies": {
+    "mana-scribe": "^5.0.0",
     "sigil-sifter": "^1.0.0"
   },
   "files": [

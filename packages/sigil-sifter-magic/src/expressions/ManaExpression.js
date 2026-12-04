@@ -1,6 +1,7 @@
 import { StringExpression } from 'sigil-sifter/expressions';
 import {SearchSyntaxError} from 'sigil-sifter/core';
 import { ManaCost } from 'mana-scribe';
+import ManaSymbolCounts from './ManaSymbolCounts.js';
 
 export default class ManaExpression extends StringExpression {
     static parse(sifter, match, str) {
@@ -16,6 +17,7 @@ export default class ManaExpression extends StringExpression {
                 'Failed to parse mana cost',
                 unparsedManaCost
             );
+        this.searchCounts = new ManaSymbolCounts(this.searchManaCost);
     }
 
     includes(val) {
@@ -23,14 +25,14 @@ export default class ManaExpression extends StringExpression {
     }
 
     equals(val) {
-        return val.equals(this.searchManaCost);
+        return new ManaSymbolCounts(val).equals(this.searchCounts);
     }
 
     greaterThan(val) {
-        return val.greaterThan(this.searchManaCost);
+        return new ManaSymbolCounts(val).greaterThan(this.searchCounts);
     }
 
     lessThan(val) {
-        return val.lessThan(this.searchManaCost);
+        return new ManaSymbolCounts(val).lessThan(this.searchCounts);
     }
 }
