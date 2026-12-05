@@ -89,6 +89,17 @@ describe('Card Magician schema compatibility', () => {
         expect(wrap(data).isHybrid).toBeTrue();
         expect(wrap(card({ manaCost: ManaCost.parse('W/H') })).isPhyrexian).toBeTrue();
         expect(wrap(card({ rulesText: 'Pay {W/H}.' })).isPhyrexian).toBeTrue();
+        expect(wrap(card({ manaCost: ManaCost.parse('W/H') })).isHybrid).toBeFalse();
+    });
+
+    it('ignores symbols mana-scribe does not recognize', () => {
+        for (const rulesText of ['Pay {G/P}.', 'Pay {GP}.', 'Add {GU}.', 'Add {HW}.'])
+            expect(wrap(card({ rulesText })).isPhyrexian).withContext(rulesText).toBeFalse();
+    });
+
+    it('recognizes pawprint modes', () => {
+        expect(wrap(card({ rulesText: 'Choose up to {P}{P}{P}.' })).isModal).toBeTrue();
+        expect(wrap(card({ rulesText: 'Pay {2/P}.' })).isModal).toBeFalse();
     });
 
     it('reads resolved color indicators', () => {

@@ -1,8 +1,8 @@
 import { MagicCard } from '@sigil-sifter/magic/core';
 import CardMagicianFaces from './CardMagicianFaces.js';
+import { costSymbols, isPawprint, isPhyrexian, textSymbols } from './manaSymbols.js';
 
 const collectorDigits = /\d+/;
-const phyrexianSymbol = /\{[\/WUBRGC]+[HP]}/i;
 
 export default class CardMagicianCard extends MagicCard {
     constructor(sifter, card) {
@@ -86,6 +86,14 @@ export default class CardMagicianCard extends MagicCard {
         return this.faces.map(face => (face.manaCost?.cmc || 0));
     }
 
+    get costSymbols() {
+        return this.faces.flatMap(face => costSymbols(face.manaCost));
+    }
+
+    get textSymbols() {
+        return this.rulesTexts.flatMap(textSymbols);
+    }
+
     get manaCosts() {
         return this.faces.map(face => face.manaCost?.toString() || '');
     }
@@ -167,7 +175,7 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get isHybrid() {
-        return this.manaCosts.some(cost => cost.includes('/'));
+        return this.costSymbols.some(symbol => symbol.hybrid);
     }
 
     get isMDFC() {
@@ -180,10 +188,9 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get isModal() {
-        return this.rulesTexts.some(rt => {
-            return rt.includes('\n•')
-                || rt.includes('{P}');
-        }) || this.keywords.includes('spree');
+        return this.rulesTexts.some(rt => rt.includes('\n•'))
+            || this.textSymbols.some(isPawprint)
+            || this.keywords.includes('spree');
     }
 
     get isNonFoil() {
@@ -191,11 +198,8 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get isPhyrexian() {
-        return this.manaCosts.some(cost => {
-            return cost.includes('H');
-        }) || this.rulesTexts.some(rt => {
-            return phyrexianSymbol.test(rt);
-        });
+        return this.costSymbols.some(isPhyrexian)
+            || this.textSymbols.some(isPhyrexian);
     }
 
     get isSplit() {
