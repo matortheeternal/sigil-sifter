@@ -53,11 +53,13 @@ describe('Card Magician schema compatibility', () => {
         expect(matches(forest, 'is:glossy')).toBeFalse();
     });
 
-    it('reads face frames and the default black border without throwing', () => {
+    it('reads face frames and resolved borders without throwing', () => {
         const angel = pale('Abduction Angel');
+        angel.front.border = 'black';
         expect(wrap(angel).frame).toBe('devoid');
         expect(matches(angel, 'frame:devoid')).toBeTrue();
         expect(matches(angel, 'border:black')).toBeTrue();
+        expect(matches(card({ border: 'purple' }), 'border:purple')).toBeTrue();
         expect(matches(underground('Forest'), 'frame:auto')).toBeTrue();
     });
 

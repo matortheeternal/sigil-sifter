@@ -3,7 +3,6 @@ const transformText = new RegExp([
     String.raw`\btransform(?:ed)?\b`, String.raw`\bdaybound\b`,
     String.raw`\bdisturb\b`, String.raw`\bmore than meets the eye\b`
 ].join('|'), 'i');
-const borderNames = { '#000000': 'black', '#ffffff': 'white' };
 
 export default class CardMagicianFaces {
     constructor(card) {
@@ -32,11 +31,6 @@ export default class CardMagicianFaces {
 
     commanderColors(face) {
         return (face.commanderColors || []).map(color => color.toUpperCase());
-    }
-
-    border(face) {
-        const value = (face.borderColor || '#000000').toLowerCase();
-        return borderNames[value] || value;
     }
 
     isModal(face) {

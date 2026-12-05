@@ -30,7 +30,7 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get border() {
-        return this.source.border(this.card.front);
+        return this.card.front.border || '';
     }
 
     get collectorNumber() {
