@@ -1,5 +1,3 @@
-import { MagicCard } from '@sigil-sifter/magic/core';
-
 const colorCharacter = /^[wubrg]$/i;
 const manaSymbol = /\{([WUBRGC0-9/HPXYZ]+)\}/gi;
 const coloredCharacter = /[WUBRG]/gi;
@@ -27,7 +25,12 @@ function withoutReminderText(text) {
     return remaining;
 }
 
-export default class CardMagicianCardAdapter extends MagicCard {
+export default class CardMagicianFaces {
+    constructor(sifter, card) {
+        this.sifter = sifter;
+        this.card = card;
+    }
+
     get physicalFaces() {
         return [this.card.front, this.card.back].filter(Boolean);
     }
@@ -44,21 +47,21 @@ export default class CardMagicianCardAdapter extends MagicCard {
         return faces.filter(Boolean);
     }
 
-    getFaceRulesText(face) {
+    rulesText(face) {
         return [face.preText, face.rulesText, face.postText].filter(Boolean).join('\n\n');
     }
 
-    getFaceOverrideColors(face) {
+    overrideColors(face) {
         return (face.colorOverride || []).filter(color => colorCharacter.test(color))
             .map(color => color.toUpperCase());
     }
 
-    getFaceColorIdentity(face) {
+    colorIdentity(face) {
         const colors = [
             ...(face.manaCost?.colors || []).map(color => color.toUpperCase()),
-            ...this.getFaceOverrideColors(face)
+            ...this.overrideColors(face)
         ];
-        const text = withoutReminderText(this.getFaceRulesText(face));
+        const text = withoutReminderText(this.rulesText(face));
         for (const match of text.matchAll(manaSymbol)) {
             colors.push(...(match[1].match(coloredCharacter) || [])
                 .map(color => color.toUpperCase()));
@@ -70,12 +73,12 @@ export default class CardMagicianCardAdapter extends MagicCard {
         return colors;
     }
 
-    getFaceBorder(face) {
+    border(face) {
         const value = (face.borderColor || '#000000').toLowerCase();
         return borderNames[value] || value;
     }
 
-    getFaceWatermark(face) {
+    watermark(face) {
         if (face.resolvedWatermark?.imageUrl) return face.resolvedWatermark.id;
         if (face.watermark !== 'autodetect') return face.watermark || '';
         const sources = face.colorIdentity?.getColorsFromSources?.();
@@ -86,30 +89,30 @@ export default class CardMagicianCardAdapter extends MagicCard {
         return `mana/${unique[0]}`;
     }
 
-    faceHasIndicator(face) {
-        const count = new Set(this.getFaceOverrideColors(face)).size;
+    hasIndicator(face) {
+        const count = new Set(this.overrideColors(face)).size;
         return count === 1 || count === 2;
     }
 
-    isModalFace(face) {
+    isModal(face) {
         return modalSymbol.test(face.faceSymbol || '');
     }
 
-    isTransformFace(face) {
+    isTransform(face) {
         return transformText.test(face.rulesText || '');
     }
 
-    isMeldFace(face) {
+    isMeld(face) {
         return ['top', 'bottom'].includes(face.meldStyle) || face.faceSymbol === 'meld';
     }
 
-    getFaceKeywords(face) {
+    keywords(face) {
         return (face.keywords || []).map(keyword => keyword.toLowerCase());
     }
 
-    isFrenchVanillaFace(face) {
+    isFrenchVanilla(face) {
         if (!creatureType.test(face.superType || '')) return false;
-        const keywords = this.getFaceKeywords(face);
+        const keywords = this.keywords(face);
         if (!keywords.length) return false;
         const abilityWords = this.sifter.KeywordExtension.abilityWords;
         const normalizedAbilityWords = abilityWords.map(word => word.toLowerCase());
@@ -117,7 +120,7 @@ export default class CardMagicianCardAdapter extends MagicCard {
             normalizedAbilityWords.includes(word)
         );
         if (hasAbilityWord) return false;
-        const lines = this.getFaceRulesText(face).split('\n')
+        const lines = this.rulesText(face).split('\n')
             .map(line => line.trim().toLowerCase()).filter(Boolean);
         const hasOnlyKeywords = lines.every(line =>
             keywords.some(keyword => line.startsWith(keyword))

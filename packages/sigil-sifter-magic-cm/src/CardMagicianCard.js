@@ -1,10 +1,24 @@
-import CardMagicianCardAdapter from './CardMagicianCardAdapter.js';
+import { MagicCard } from '@sigil-sifter/magic/core';
+import CardMagicianFaces from './CardMagicianFaces.js';
 import producedMana from './ProducedMana.js';
 
 const collectorDigits = /\d+/;
 const phyrexianSymbol = /\{[\/WUBRGC]+[HP]}/i;
 
-export default class CardMagicianCard extends CardMagicianCardAdapter {
+export default class CardMagicianCard extends MagicCard {
+    constructor(sifter, card) {
+        super(sifter, card);
+        this.source = new CardMagicianFaces(sifter, card);
+    }
+
+    get physicalFaces() {
+        return this.source.physicalFaces;
+    }
+
+    get faces() {
+        return this.source.faces;
+    }
+
     get artists() {
         return this.physicalFaces.reduce((artists, face) => {
             if (face.illustrator) artists.push(face.illustrator);
@@ -17,7 +31,7 @@ export default class CardMagicianCard extends CardMagicianCardAdapter {
     }
 
     get border() {
-        return this.getFaceBorder(this.card.front);
+        return this.source.border(this.card.front);
     }
 
     get collectorNumber() {
@@ -36,7 +50,7 @@ export default class CardMagicianCard extends CardMagicianCardAdapter {
 
     get colorIdentity() {
         const colorIdentities = this.faces.flatMap(
-            face => this.getFaceColorIdentity(face)
+            face => this.source.colorIdentity(face)
         );
         return [...new Set(colorIdentities)];
     }
@@ -55,7 +69,7 @@ export default class CardMagicianCard extends CardMagicianCardAdapter {
 
     get keywords() {
         const keywords = this.card.keywords?.map(keyword => keyword.toLowerCase())
-            ?? this.faces.flatMap(face => this.getFaceKeywords(face));
+            ?? this.faces.flatMap(face => this.source.keywords(face));
         return [...new Set(keywords)];
     }
 
@@ -81,7 +95,7 @@ export default class CardMagicianCard extends CardMagicianCardAdapter {
 
     get produces() {
         const produces = this.faces.flatMap(
-            face => producedMana({ ...face, rulesText: this.getFaceRulesText(face) })
+            face => producedMana({ ...face, rulesText: this.source.rulesText(face) })
         );
         return [...new Set(produces)];
     }
@@ -102,7 +116,7 @@ export default class CardMagicianCard extends CardMagicianCardAdapter {
     }
 
     get rulesTexts() {
-        return this.faces.map(face => this.getFaceRulesText(face));
+        return this.faces.map(face => this.source.rulesText(face));
     }
 
     get stamp() {
@@ -121,12 +135,12 @@ export default class CardMagicianCard extends CardMagicianCardAdapter {
     }
 
     get watermarks() {
-        const watermarks = this.physicalFaces.map(face => this.getFaceWatermark(face));
+        const watermarks = this.physicalFaces.map(face => this.source.watermark(face));
         return watermarks.filter(Boolean);
     }
 
     get hasIndicator() {
-        return this.faces.some(face => this.faceHasIndicator(face));
+        return this.faces.some(face => this.source.hasIndicator(face));
     }
 
     get isDFC() {
@@ -146,7 +160,7 @@ export default class CardMagicianCard extends CardMagicianCardAdapter {
     }
 
     get isFrenchVanilla() {
-        return this.faces.some(face => this.isFrenchVanillaFace(face));
+        return this.faces.some(face => this.source.isFrenchVanilla(face));
     }
 
     get isFullArt() {
@@ -165,11 +179,11 @@ export default class CardMagicianCard extends CardMagicianCardAdapter {
 
     get isMDFC() {
         return this.isDFC
-            && this.physicalFaces.some(face => this.isModalFace(face));
+            && this.physicalFaces.some(face => this.source.isModal(face));
     }
 
     get isMeld() {
-        return this.physicalFaces.some(face => this.isMeldFace(face));
+        return this.physicalFaces.some(face => this.source.isMeld(face));
     }
 
     get isModal() {
@@ -203,7 +217,7 @@ export default class CardMagicianCard extends CardMagicianCardAdapter {
     get isTransform() {
         return this.isDFC
             && !this.isMDFC
-            && this.physicalFaces.some(face => this.isTransformFace(face));
+            && this.physicalFaces.some(face => this.source.isTransform(face));
     }
 
     get isUniversesBeyond() {
