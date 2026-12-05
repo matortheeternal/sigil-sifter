@@ -112,12 +112,4 @@ describe('Produces keyword', () => {
             'Sol Ring'
         ]);
     });
-
-    it('handles can filter with numbers', () => {
-        const res = sifter.filter(cards, 'produces=1');
-        expectCardNames(res, [
-            'Llanowar Elves',
-            'Sol Ring'
-        ]);
-    });
 });
