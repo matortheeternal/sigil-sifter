@@ -73,75 +73,42 @@ describe('Card Magician schema compatibility', () => {
         expect(zeroPower.pts).toEqual([{ power: 0, toughness: 3 }]);
     });
 
-    it('distinguishes color identity from frame colors', () => {
+    it('distinguishes resolved commander colors from frame colors', () => {
         const akpo = pale('Anglerfish King');
+        akpo.front.commanderColors = ['w', 'u', 'b', 'r', 'g'];
         expect(wrap(akpo).colors).toEqual(['U']);
         expect(wrap(akpo).colorIdentity.sort()).toEqual(['B', 'G', 'R', 'U', 'W']);
         expect(matches(akpo, 'id:r')).toBeTrue();
-        expect(wrap(underground('Forest')).colorIdentity).toEqual(['G']);
+        expect(wrap(card({ commanderColors: ['g'] })).colorIdentity).toEqual(['G']);
     });
 
-    it('includes hybrid costs and excludes reminder text from identity', () => {
-        const data = card({
-            manaCost: ManaCost.parse('2W/U'),
-            rulesText: 'Extort ({W/B}: reminder.)\n{R}: Draw a card.',
-            colorOverride: ['g', 'a']
-        });
-        expect(wrap(data).colorIdentity.sort()).toEqual(['G', 'R', 'U', 'W']);
+    it('recognizes hybrid and phyrexian costs', () => {
+        const data = card({ manaCost: ManaCost.parse('2W/U') });
         expect(wrap(data).isHybrid).toBeTrue();
         expect(wrap(card({ manaCost: ManaCost.parse('W/H') })).isPhyrexian).toBeTrue();
         expect(wrap(card({ rulesText: 'Pay {W/H}.' })).isPhyrexian).toBeTrue();
     });
 
-    it('recognizes rendered color indicators from overrides', () => {
-        expect(matches(pale('Cat'), 'has:indicator')).toBeTrue();
+    it('reads resolved color indicators', () => {
+        expect(matches(card({ hasColorIndicator: true }), 'has:indicator')).toBeTrue();
         expect(matches(underground('Forest'), 'has:indicator')).toBeFalse();
-        expect(wrap(card({ colorOverride: ['a', 'c'] })).hasIndicator).toBeFalse();
-        expect(wrap(card({ colorOverride: ['w', 'u', 'b'] })).hasIndicator).toBeFalse();
     });
 
-    it('resolves auto and explicit watermarks', () => {
-        expect(wrap(underground('Forest')).watermarks).toEqual(['mana/g']);
+    it('reads resolved watermarks', () => {
+        expect(wrap(card({ watermark: 'mana/g' })).watermarks).toEqual(['mana/g']);
         expect(wrap(underground('Azorius Estuary')).watermarks).toEqual(['ravnica/wu']);
-        const noWatermark = wrap(card({ watermark: 'autodetect', colors: [] }));
-        expect(noWatermark.hasWatermark).toBeFalse();
+        expect(wrap(card({ watermark: null })).hasWatermark).toBeFalse();
     });
 
-    it('uses supplied keyword metadata without inferring abilities from text', () => {
+    it('reads resolved card keywords and french vanilla status', () => {
         const bird = pale('Bird');
-        expect(bird.front.keywords).toBeUndefined();
         expect(wrap(bird).keywords).toEqual([]);
         expect(matches(bird, 'kw:flying')).toBeFalse();
         expect(matches(bird, 'is:frenchvanilla')).toBeFalse();
-        bird.front.keywords = ['Flying'];
+        bird.keywords = ['flying'];
+        bird.isFrenchVanilla = true;
         expect(matches(bird, 'kw:flying')).toBeTrue();
         expect(matches(bird, 'is:frenchvanilla')).toBeTrue();
-        expect(wrap(card({ rulesText: 'Flying', keywords: [] })).keywords).toEqual([]);
-    });
-
-    it('combines supplied keywords and excludes ability words', () => {
-        const front = { keywords: ['Flying'] };
-        const back = { keywords: ['Vigilance', 'Flying'] };
-        const data = card(front, back);
-        expect(wrap(data).keywords).toEqual(['flying', 'vigilance']);
-        const frenchVanilla = card({
-            superType: 'Creature',
-            rulesText: 'Flying\n\nVigilance',
-            keywords: ['Flying', 'Vigilance']
-        });
-        expect(wrap(frenchVanilla).isFrenchVanilla).toBeTrue();
-        const abilityWord = card({
-            superType: 'Creature',
-            rulesText: 'Landfall — Draw a card.',
-            keywords: ['Landfall']
-        });
-        expect(wrap(abilityWord).isFrenchVanilla).toBeFalse();
-        const triggeredAbility = card({
-            superType: 'Creature',
-            rulesText: 'Flying\nWhenever this attacks, draw a card.',
-            keywords: ['Flying']
-        });
-        expect(wrap(triggeredAbility).isFrenchVanilla).toBeFalse();
     });
 
     it('does not classify every two-sided object as transforming', () => {
@@ -153,12 +120,12 @@ describe('Card Magician schema compatibility', () => {
     });
 
     it('finds explicit modal symbols on either physical face', () => {
-        const front = { faceSymbol: 'autodetect' };
-        const back = { faceSymbol: 'modal_back_blue' };
+        const front = { faceSymbol: 'front_triangle' };
+        const back = { faceSymbol: 'modal_back/blue' };
         const data = card(front, back);
         expect(wrap(data).isMDFC).toBeTrue();
         expect(wrap(data).isTransform).toBeFalse();
-        expect(wrap(card({ faceSymbol: 'modal_front_white' })).isMDFC).toBeFalse();
+        expect(wrap(card({ faceSymbol: 'modal_front/white' })).isMDFC).toBeFalse();
     });
 
     it('uses transform text only when there is a reverse face', () => {
@@ -196,6 +163,7 @@ describe('Card Magician schema compatibility', () => {
                 rulesText: 'Destroy target creature.', superType: 'Sorcery'
             }
         });
+        data.producedMana = ['W'];
         const adapter = wrap(data);
         expect(adapter.names).toEqual(['Dawn', 'Dusk']);
         expect(adapter.isSplit).toBeTrue();
@@ -221,14 +189,13 @@ describe('Card Magician schema compatibility', () => {
         expect(wrap(data).manaValues).toEqual([3, 1]);
     });
 
-    it('includes Saga pretext and posttext in rules searches and identity', () => {
+    it('includes Saga pretext and posttext in rules searches', () => {
         const data = card({
             preText: 'Flying', rulesText: 'I — Draw a card.',
             postText: '{R}: Transform this Saga. Add {U}.'
         });
         expect(matches(data, 'o:Transform')).toBeTrue();
-        expect(wrap(data).colorIdentity.sort()).toEqual(['R', 'U']);
-        expect(wrap(data).produces).toEqual(['U']);
+        expect(matches(data, 'o:Flying')).toBeTrue();
     });
 
     for (const record of records) {

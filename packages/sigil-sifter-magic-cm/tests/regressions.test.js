@@ -13,13 +13,12 @@ describe('CardMagicianCard', () => {
         CardMagicianMagic(sifter);
     });
 
-    it('searches card-level keyword metadata and supports legacy face metadata', () => {
-        const indexed = { front: { keywords: ['Flying'] }, keywords: ['Trample'] };
-        const cleared = { front: { keywords: ['Trample'] }, keywords: [] };
-        const legacy = { front: { keywords: ['Trample'] } };
-        const cards = [indexed, cleared, legacy];
+    it('searches card-level keyword metadata', () => {
+        const indexed = { front: {}, keywords: ['trample'] };
+        const cleared = { front: {}, keywords: [] };
+        const cards = [indexed, cleared];
 
-        expect(sifter.filter(cards, 'kw:trample')).toEqual([indexed, legacy]);
+        expect(sifter.filter(cards, 'kw:trample')).toEqual([indexed]);
         expect(sifter.filter(cards, 'kw:flying')).toEqual([]);
     });
 

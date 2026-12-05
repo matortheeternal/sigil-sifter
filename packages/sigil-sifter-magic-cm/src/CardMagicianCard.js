@@ -1,6 +1,5 @@
 import { MagicCard } from '@sigil-sifter/magic/core';
 import CardMagicianFaces from './CardMagicianFaces.js';
-import producedMana from './ProducedMana.js';
 
 const collectorDigits = /\d+/;
 const phyrexianSymbol = /\{[\/WUBRGC]+[HP]}/i;
@@ -8,7 +7,7 @@ const phyrexianSymbol = /\{[\/WUBRGC]+[HP]}/i;
 export default class CardMagicianCard extends MagicCard {
     constructor(sifter, card) {
         super(sifter, card);
-        this.source = new CardMagicianFaces(sifter, card);
+        this.source = new CardMagicianFaces(card);
     }
 
     get physicalFaces() {
@@ -50,7 +49,7 @@ export default class CardMagicianCard extends MagicCard {
 
     get colorIdentity() {
         const colorIdentities = this.faces.flatMap(
-            face => this.source.colorIdentity(face)
+            face => this.source.commanderColors(face)
         );
         return [...new Set(colorIdentities)];
     }
@@ -68,9 +67,7 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get keywords() {
-        const keywords = this.card.keywords?.map(keyword => keyword.toLowerCase())
-            ?? this.faces.flatMap(face => this.source.keywords(face));
-        return [...new Set(keywords)];
+        return this.card.keywords || [];
     }
 
     get language() {
@@ -94,10 +91,7 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get produces() {
-        const produces = this.faces.flatMap(
-            face => producedMana({ ...face, rulesText: this.source.rulesText(face) })
-        );
-        return [...new Set(produces)];
+        return this.card.producedMana || [];
     }
 
     get pts() {
@@ -135,12 +129,11 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get watermarks() {
-        const watermarks = this.physicalFaces.map(face => this.source.watermark(face));
-        return watermarks.filter(Boolean);
+        return this.physicalFaces.map(face => face.watermark).filter(Boolean);
     }
 
     get hasIndicator() {
-        return this.faces.some(face => this.source.hasIndicator(face));
+        return this.faces.some(face => Boolean(face.hasColorIndicator));
     }
 
     get isDFC() {
@@ -160,7 +153,7 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get isFrenchVanilla() {
-        return this.faces.some(face => this.source.isFrenchVanilla(face));
+        return Boolean(this.card.isFrenchVanilla);
     }
 
     get isFullArt() {
