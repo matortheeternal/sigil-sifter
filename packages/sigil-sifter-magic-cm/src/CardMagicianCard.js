@@ -1,37 +1,30 @@
-import { MagicCard } from '@sigil-sifter/magic/core';
+import CardMagicianCardAdapter from './CardMagicianCardAdapter.js';
+import producedMana from './ProducedMana.js';
 
-const hasKeywords = f => f.keywords && f.keywords.length;
+const collectorDigits = /\d+/;
+const phyrexianSymbol = /\{[\/WUBRGC]+[HP]}/i;
 
-function hasAbilityWord(sifter, keywords) {
-    return keywords.some(kw => sifter.KeywordExtension.isAbilityWord(kw));
-}
-
-export default class CardMagicianCard extends MagicCard {
-    get faces() {
-        return [this.card.front, this.card.back].filter(Boolean);
-    }
-
+export default class CardMagicianCard extends CardMagicianCardAdapter {
     get artists() {
-        return this.faces.reduce((artists, face) => {
-            artists.push(face.illustrator);
+        return this.physicalFaces.reduce((artists, face) => {
+            if (face.illustrator) artists.push(face.illustrator);
             return artists;
         }, []);
     }
 
     get template() {
-        return this.faces.map(face => face.template);
+        return this.physicalFaces.map(face => face.template).filter(Boolean);
     }
 
     get border() {
-        return this.card.front.borderColor;
+        return this.getFaceBorder(this.card.front);
     }
 
     get collectorNumber() {
-        return parseInt(
-            this.card.front.collectorNumber ||
-            this.card.front.autoCollectorNumber ||
-            '0'
-        );
+        const value = this.card.front.collectorNumber
+            || this.card.front.autoCollectorNumber
+            || '0';
+        return parseInt(value.match(collectorDigits)?.[0] || '0');
     }
 
     get colors() {
@@ -42,7 +35,10 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get colorIdentity() {
-        return this.colors;
+        const colorIdentities = this.faces.flatMap(
+            face => this.getFaceColorIdentity(face)
+        );
+        return [...new Set(colorIdentities)];
     }
 
     get flavorTexts() {
@@ -50,7 +46,7 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get frame() {
-        return this.card.frame;
+        return this.card.front.frame || '';
     }
 
     get frameEffects() {
@@ -58,17 +54,17 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get keywords() {
-        return this.faces.flatMap(face =>
-            (face.keywords || []).map(kw => kw.toLowerCase())
-        );
+        const keywords = this.card.keywords?.map(keyword => keyword.toLowerCase())
+            ?? this.faces.flatMap(face => this.getFaceKeywords(face));
+        return [...new Set(keywords)];
     }
 
     get language() {
-        return this.card.front.language;
+        return this.card.front.language || '';
     }
 
     get loyalty() {
-        return parseInt(this.card.front.loyalty);
+        return parseInt(this.faces.find(face => face.loyalty)?.loyalty);
     }
 
     get names() {
@@ -84,12 +80,17 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get produces() {
-        return this.faces.flatMap(face => face.producedMana || []);
+        const produces = this.faces.flatMap(
+            face => producedMana({ ...face, rulesText: this.getFaceRulesText(face) })
+        );
+        return [...new Set(produces)];
     }
 
     get pts() {
         return this.faces
-            .filter(face => face.hasOwnProperty('power'))
+            .filter(face =>
+                face.power !== undefined && face.power !== '' && face.power !== null
+            )
             .map(face => ({
                 power: parseInt(face.power) || 0,
                 toughness: parseInt(face.toughness) || 0
@@ -101,15 +102,15 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get rulesTexts() {
-        return this.faces.map(face => (face.rulesText || ''));
+        return this.faces.map(face => this.getFaceRulesText(face));
     }
 
     get stamp() {
-        return this.card.front.stamp || '';
+        return this.isUniversesBeyond ? 'ub' : '';
     }
 
     get tags() {
-        return this.card.tags;
+        return this.card.tags || [];
     }
 
     get typeLines() {
@@ -120,50 +121,42 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get watermarks() {
-        return this.faces.reduce((watermarks, face) => {
-            if (face.watermark) watermarks.push(face.watermark)
-            return watermarks;
-        }, []);
+        const watermarks = this.physicalFaces.map(face => this.getFaceWatermark(face));
+        return watermarks.filter(Boolean);
     }
 
     get hasIndicator() {
-        return false; // TODO
+        return this.faces.some(face => this.faceHasIndicator(face));
     }
 
     get isDFC() {
-        return this.faces.length > 1;
+        return this.physicalFaces.length > 1;
     }
 
     get isEtched() {
-        return this.card.front.finish === 'etched';
+        return false;
     }
 
     get isFlip() {
-        return this.card.front.layout === 'flip'; // TODO
+        return false;
     }
 
     get isFoil() {
-        return this.card.front.finish !== 'normal';
+        return false;
     }
 
     get isFrenchVanilla() {
-        return this.faces.some(f => {
-            if (f.rulesText === '' || !/creature/i.test(f.superType))
-                return false;
-            if (!hasKeywords(f) || hasAbilityWord(this.sifter, f.keywords))
-                return false;
-            const kwExpr = new RegExp(`^(${f.keywords.join('|')})`, 'i');
-            const lines = f.rulesText.split('\n');
-            return lines.every(line => kwExpr.test(line));
-        });
+        return this.faces.some(face => this.isFrenchVanillaFace(face));
     }
 
     get isFullArt() {
-        return this.card.front.artSize?.includes('borderless');
+        return this.physicalFaces.some(
+            face => face.artSize === 'borderless'
+        );
     }
 
     get isGlossy() {
-        return this.card.front.finish === 'glossy';
+        return false;
     }
 
     get isHybrid() {
@@ -171,11 +164,12 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get isMDFC() {
-        return this.card.front.layout === 'modal_dfc'; // TODO
+        return this.isDFC
+            && this.physicalFaces.some(face => this.isModalFace(face));
     }
 
     get isMeld() {
-        return this.card.front.layout === 'meld'; // TODO
+        return this.physicalFaces.some(face => this.isMeldFace(face));
     }
 
     get isModal() {
@@ -186,30 +180,33 @@ export default class CardMagicianCard extends MagicCard {
     }
 
     get isNonFoil() {
-        return this.card.front.finish === 'normal';
+        return true;
     }
 
     get isPhyrexian() {
         return this.manaCosts.some(cost => {
             return cost.includes('H');
         }) || this.rulesTexts.some(rt => {
-            return /{[\/WUBRG]+H}/g.test(rt);
+            return phyrexianSymbol.test(rt);
         });
     }
 
     get isSplit() {
-        return this.card.front.layout === 'split'; // TODO
+        return this.physicalFaces
+            .some(face => Boolean(face.top && face.bottom));
     }
 
     get isTextless() {
-        return false; // TODO
+        return false;
     }
 
     get isTransform() {
-        return this.card.front.layout === 'transform';  // TODO
+        return this.isDFC
+            && !this.isMDFC
+            && this.physicalFaces.some(face => this.isTransformFace(face));
     }
 
     get isUniversesBeyond() {
-        return this.card.front.stamp === 'ub';
+        return this.physicalFaces.some(face => face.ubStyle === 'standard');
     }
 }

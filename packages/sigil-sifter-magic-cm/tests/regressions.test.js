@@ -13,6 +13,16 @@ describe('CardMagicianCard', () => {
         CardMagicianMagic(sifter);
     });
 
+    it('searches card-level keyword metadata and supports legacy face metadata', () => {
+        const indexed = { front: { keywords: ['Flying'] }, keywords: ['Trample'] };
+        const cleared = { front: { keywords: ['Trample'] }, keywords: [] };
+        const legacy = { front: { keywords: ['Trample'] } };
+        const cards = [indexed, cleared, legacy];
+
+        expect(sifter.filter(cards, 'kw:trample')).toEqual([indexed, legacy]);
+        expect(sifter.filter(cards, 'kw:flying')).toEqual([]);
+    });
+
     describe('rarity parsing regression', () => {
         it('does not ignore search terms after rarity', () => {
             const cards = [THE_FERRYMAN, THE_MOTHERSHIP];

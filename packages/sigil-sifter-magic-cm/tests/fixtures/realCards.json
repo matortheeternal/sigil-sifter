@@ -1,0 +1,1093 @@
+[
+  {
+    "source": "mtg-the-pale-age/cards/A Pair of Punks.yml",
+    "data": {
+      "front": {
+        "template": "magic/M15/Main",
+        "colors": [
+          {
+            "char": "w",
+            "name": "white",
+            "sources": {
+              "normal": true
+            }
+          }
+        ],
+        "colorOverride": [],
+        "name": "A Pair of Punks",
+        "manaCost": {
+          "__type": "ManaCost",
+          "symbols": "2W"
+        },
+        "artImage": {
+          "__type": "image",
+          "width": 828,
+          "height": 1061,
+          "cropWidth": 828,
+          "cropHeight": 634,
+          "xOffset": 0,
+          "yOffset": 198
+        },
+        "superType": "Sorcery",
+        "subType": "",
+        "flagLeft": "",
+        "flagRight": "",
+        "power": "",
+        "toughness": "",
+        "showPT": false,
+        "rarity": "common",
+        "illustrator": "EmDee08",
+        "autoCollectorNumber": "CW18",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "rulesText": "Create two 1/1 colorless Pilot creature tokens with \u201cThis token crews Vehicles as though its power were 2 greater.\u201d\n",
+        "flavorText": "You can't judge a book by the cover.",
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never",
+        "frame": "auto",
+        "artSize": "auto",
+        "crownStyle": "auto",
+        "nyxStyle": "auto",
+        "vehicleStyle": "auto",
+        "snowStyle": "auto",
+        "scrollsStyle": "auto",
+        "draftStyle": "auto",
+        "miracleStyle": "auto",
+        "ubStyle": "auto",
+        "hybridStyle": [],
+        "hybridBlendStyle": "grey",
+        "meldStyle": "none",
+        "otherFrameOptions": {
+          "avoidCoveringDevoid": true
+        }
+      },
+      "notes": "",
+      "tags": [],
+      "imageExports": {
+        "front": "A Pair of Punks - a65e345b.jpg"
+      }
+    }
+  },
+  {
+    "source": "mtg-the-pale-age/cards/Abduction Angel.yml",
+    "data": {
+      "front": {
+        "template": "magic/M15/Main",
+        "colors": [
+          {
+            "char": "w",
+            "name": "white",
+            "sources": {
+              "normal": true
+            }
+          }
+        ],
+        "colorOverride": [],
+        "name": "Abduction Angel",
+        "manaCost": {
+          "__type": "ManaCost",
+          "symbols": "6W"
+        },
+        "artImage": {
+          "__type": "image",
+          "width": 1000,
+          "height": 1200,
+          "cropWidth": 911,
+          "cropHeight": 1138,
+          "xOffset": 44,
+          "yOffset": 62
+        },
+        "superType": "Creature",
+        "subType": "Angel",
+        "flagLeft": "",
+        "flagRight": "",
+        "power": "6",
+        "toughness": "6",
+        "showPT": true,
+        "rarity": "uncommon",
+        "illustrator": "Sab Lian",
+        "autoCollectorNumber": "UW09",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "rulesText": "Devoid (This card has no color.)\n\nFlying\n\nWhenever ~ enters or attacks, exile another target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.\n",
+        "flavorText": null,
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never",
+        "frame": "devoid",
+        "artSize": "auto",
+        "crownStyle": "auto",
+        "nyxStyle": "auto",
+        "vehicleStyle": "auto",
+        "snowStyle": "auto",
+        "scrollsStyle": "auto",
+        "draftStyle": "auto",
+        "miracleStyle": "auto",
+        "ubStyle": "auto",
+        "hybridStyle": [],
+        "hybridBlendStyle": "grey",
+        "meldStyle": "none",
+        "otherFrameOptions": {
+          "avoidCoveringDevoid": true
+        }
+      },
+      "notes": "",
+      "tags": [
+        "flicker",
+        "flicker-creature",
+        "triggered-ability",
+        "attack-trigger",
+        "flicker-slow",
+        "evasion"
+      ],
+      "imageExports": {
+        "front": "Abduction Angel - 991c7302.jpg"
+      }
+    }
+  },
+  {
+    "source": "mtg-the-pale-age/cards/Bird.yml",
+    "data": {
+      "front": {
+        "template": "magic/M20/Token",
+        "colors": [
+          {
+            "char": "u",
+            "name": "blue",
+            "sources": {
+              "override": true
+            }
+          }
+        ],
+        "colorOverride": [
+          "u"
+        ],
+        "name": "Bird",
+        "artImage": {
+          "__type": "image",
+          "width": 953,
+          "height": 1308,
+          "cropWidth": 754,
+          "cropHeight": 1036,
+          "xOffset": 132,
+          "yOffset": 0
+        },
+        "superType": "Token Creature",
+        "subType": "Bird",
+        "rulesText": "Flying",
+        "flavorText": null,
+        "power": "1",
+        "toughness": "1",
+        "showPT": true,
+        "rarity": "token",
+        "illustrator": "Dugald Stewart Walker",
+        "autoCollectorNumber": "T02",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "frame": "normal",
+        "crownStyle": "auto",
+        "nyxStyle": "auto",
+        "vehicleStyle": "auto",
+        "snowStyle": "auto",
+        "hybridStyle": [],
+        "hybridBlendStyle": "grey",
+        "otherFrameOptions": {
+          "tall": false
+        },
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never",
+        "citationStyle": "italic"
+      },
+      "notes": "",
+      "tags": [],
+      "imageExports": {
+        "front": "Bird - f7a61f5e.jpg"
+      }
+    }
+  },
+  {
+    "source": "mtg-the-pale-age/cards/Cat.yml",
+    "data": {
+      "front": {
+        "template": "magic/M20/Token",
+        "colors": [
+          {
+            "char": "w",
+            "name": "white",
+            "sources": {
+              "override": true
+            }
+          },
+          {
+            "char": "g",
+            "name": "green",
+            "sources": {
+              "override": true
+            }
+          }
+        ],
+        "colorOverride": [
+          "w",
+          "g"
+        ],
+        "name": "Cat",
+        "artImage": {
+          "__type": "image",
+          "width": 2415,
+          "height": 3440,
+          "cropWidth": 2244,
+          "cropHeight": 3081,
+          "xOffset": 171,
+          "yOffset": 0
+        },
+        "superType": "Token Creature",
+        "subType": "Cat",
+        "rulesText": "",
+        "flavorText": null,
+        "power": "2",
+        "toughness": "1",
+        "showPT": true,
+        "rarity": "token",
+        "illustrator": "Tu Bui",
+        "autoCollectorNumber": "T03",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "frame": "normal",
+        "crownStyle": "auto",
+        "nyxStyle": "auto",
+        "vehicleStyle": "auto",
+        "snowStyle": "auto",
+        "hybridStyle": [
+          "reverse"
+        ],
+        "hybridBlendStyle": "grey",
+        "otherFrameOptions": {
+          "avoidCoveringDevoid": true
+        },
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never",
+        "citationStyle": "italic"
+      },
+      "notes": "",
+      "tags": [],
+      "imageExports": {
+        "front": "Cat - d5aae439.jpg"
+      }
+    }
+  },
+  {
+    "source": "mtg-the-pale-age/cards/Fated Meeting.yml",
+    "data": {
+      "front": {
+        "template": "magic/M15/Saga",
+        "colors": [
+          {
+            "char": "g",
+            "name": "green",
+            "sources": {
+              "normal": true
+            }
+          }
+        ],
+        "colorOverride": [],
+        "name": "Fated Meeting",
+        "manaCost": {
+          "__type": "ManaCost",
+          "symbols": "2G"
+        },
+        "artImage": {
+          "__type": "image",
+          "width": 1200,
+          "height": 928,
+          "cropWidth": 361,
+          "cropHeight": 928,
+          "xOffset": 606,
+          "yOffset": 0
+        },
+        "superType": "Enchantment",
+        "subType": "Saga",
+        "power": "",
+        "toughness": "",
+        "showPT": "",
+        "rarity": "rare",
+        "illustrator": "Tom Cuzor",
+        "autoCollectorNumber": "RG08",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "preText": null,
+        "rulesText": "I - Look at the top four cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom in a random order.\nII - Add {G}{G}. Spend this mana only to cast creature spells.\nIII - Creatures you control become saddled and get +2/+2 until end of turn.\n",
+        "flavorText": null,
+        "artSize": "normal",
+        "crownStyle": "auto",
+        "nyxStyle": "auto",
+        "vehicleStyle": "auto",
+        "snowStyle": "auto",
+        "ubStyle": "auto",
+        "hybridStyle": [],
+        "hybridBlendStyle": "grey",
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never"
+      },
+      "notes": "",
+      "tags": [],
+      "imageExports": {
+        "front": "Fated Meeting - 57d27ace.jpg"
+      }
+    }
+  },
+  {
+    "source": "mtg-the-pale-age/cards/Omnus.yml",
+    "data": {
+      "front": {
+        "template": "magic/M15/Walker",
+        "colors": [
+          {
+            "char": "w",
+            "name": "white",
+            "sources": {
+              "normal": true
+            }
+          },
+          {
+            "char": "u",
+            "name": "blue",
+            "sources": {
+              "normal": true
+            }
+          },
+          {
+            "char": "b",
+            "name": "black",
+            "sources": {
+              "normal": true
+            }
+          },
+          {
+            "char": "r",
+            "name": "red",
+            "sources": {
+              "normal": true
+            }
+          },
+          {
+            "char": "g",
+            "name": "green",
+            "sources": {
+              "normal": true
+            }
+          }
+        ],
+        "colorOverride": [],
+        "name": "Omnus",
+        "manaCost": {
+          "__type": "ManaCost",
+          "symbols": "1WUBRG"
+        },
+        "artImage": {
+          "__type": "image",
+          "width": 1920,
+          "height": 1920,
+          "cropWidth": 1228,
+          "cropHeight": 1667,
+          "xOffset": 346,
+          "yOffset": 253
+        },
+        "superType": "Legendary Planeswalker",
+        "subType": "Omnus",
+        "loyalty": "6",
+        "rarity": "mythic",
+        "illustrator": "Dylan Jordan",
+        "autoCollectorNumber": "MZ11",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "rulesText": "+1: You may choose a colored card you own from outside the game, reveal that card, and put it into your hand.\n\n-3: Add {W}{U}{B}{R}{G}. When this mana is spent to cast a colored spell, that spell gains cascade.\n\n\u221210: Exile the top ten cards of each player\u2019s library. You may play any number of cards from among them without paying their mana costs.",
+        "flavorText": null,
+        "artSize": "normal",
+        "otherFrameOptions": {
+          "avoidCoveringDevoid": true
+        },
+        "chopTop": "",
+        "chopBottom": "10",
+        "maxFontSize": "",
+        "centerText": "never"
+      },
+      "notes": "",
+      "tags": [],
+      "imageExports": {
+        "front": "Omnus - a6ef16e2.jpg"
+      }
+    }
+  },
+  {
+    "source": "mtg-the-pale-age/cards/Origin- The Guest-2.yml",
+    "data": {
+      "front": {
+        "template": "magic/M20/Emblem",
+        "name": "Origin: The Guest",
+        "artImage": {
+          "__type": "image",
+          "width": 1000,
+          "height": 1200,
+          "cropWidth": 744,
+          "cropHeight": 1038,
+          "xOffset": 120,
+          "yOffset": 110
+        },
+        "superType": "Emblem",
+        "subType": "",
+        "rulesText": "You may spend mana as though it was mana of any color.",
+        "flavorText": null,
+        "rarity": "emblem",
+        "illustrator": "",
+        "autoCollectorNumber": "E01",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "frame": "normal",
+        "crownStyle": "auto",
+        "nyxStyle": "auto",
+        "vehicleStyle": "auto",
+        "snowStyle": "auto",
+        "hybridStyle": [],
+        "hybridBlendStyle": "grey",
+        "otherFrameOptions": {
+          "tall": false
+        },
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never",
+        "citationStyle": "italic"
+      },
+      "notes": "",
+      "tags": [],
+      "imageExports": {
+        "front": "Origin- The Guest-2 - ed096d50.jpg"
+      }
+    }
+  },
+  {
+    "source": "mtg-underground/cards/Akpo Furen.yml",
+    "data": {
+      "front": {
+        "template": "magic/M15/Walker",
+        "colors": [
+          {
+            "char": "g",
+            "name": "green",
+            "sources": {
+              "normal": true
+            }
+          }
+        ],
+        "colorOverride": [],
+        "faceSymbol": null,
+        "name": "Akpo Furen",
+        "manaCost": {
+          "__type": "ManaCost",
+          "symbols": "GG"
+        },
+        "artImage": {
+          "__type": "image",
+          "width": 1920,
+          "height": 2400,
+          "cropWidth": 1523,
+          "cropHeight": 2068,
+          "xOffset": 198,
+          "yOffset": 332
+        },
+        "superType": "Legendary Planeswalker",
+        "subType": "Akpo",
+        "rulesText": "At the beginning of your end step, if you gained life this turn, draw a card.\n\n-1: You gain 2 life.\n\n-1: Add {G}{G}.",
+        "flavorText": null,
+        "loyalty": "3",
+        "rarity": "mythic",
+        "illustrator": "Rodrigo Clark",
+        "autoCollectorNumber": "MG01",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "artSize": "auto",
+        "otherFrameOptions": {
+          "avoidCoveringDevoid": true
+        },
+        "chopTop": "-7.5",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never",
+        "citationStyle": "italic"
+      },
+      "notes": "",
+      "tags": [],
+      "imageExports": {
+        "front": "Akpo Furen - 4307a708.jpg"
+      }
+    }
+  },
+  {
+    "source": "mtg-underground/cards/Azorius Estuary.yml",
+    "data": {
+      "front": {
+        "template": "magic/M15/Main",
+        "colors": [
+          {
+            "char": "w",
+            "name": "white",
+            "sources": {
+              "normal": true
+            }
+          },
+          {
+            "char": "u",
+            "name": "blue",
+            "sources": {
+              "normal": true
+            }
+          }
+        ],
+        "colorOverride": [],
+        "faceSymbol": null,
+        "name": "Azorius Estuary",
+        "manaCost": {
+          "__type": "ManaCost",
+          "symbols": ""
+        },
+        "artImage": {
+          "__type": "image",
+          "width": 1230,
+          "height": 650,
+          "cropWidth": 921,
+          "cropHeight": 650,
+          "xOffset": 0,
+          "yOffset": 0
+        },
+        "superType": "Land",
+        "subType": "",
+        "rulesText": "This land enters tapped.\n\nWhen this land enters, you may put a stun counter on it. If you do, scry 2.\n\n{T}: Add {W} or {U}.",
+        "flavorText": null,
+        "watermark": "ravnica/wu",
+        "flagLeft": "",
+        "flagRight": "",
+        "power": "",
+        "toughness": "",
+        "showPT": "",
+        "rarity": "common",
+        "illustrator": "MysticalDonkey1",
+        "autoCollectorNumber": "CL01",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "frame": "auto",
+        "artSize": "auto",
+        "crownStyle": "auto",
+        "nyxStyle": "auto",
+        "vehicleStyle": "auto",
+        "snowStyle": "auto",
+        "scrollsStyle": "auto",
+        "draftStyle": "auto",
+        "miracleStyle": "auto",
+        "ubStyle": "auto",
+        "hybridStyle": [],
+        "hybridBlendStyle": "grey",
+        "meldStyle": "none",
+        "otherFrameOptions": {
+          "avoidCoveringDevoid": true
+        },
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never",
+        "citationStyle": "italic"
+      },
+      "notes": "",
+      "tags": [],
+      "imageExports": {
+        "front": "Azorius Estuary - ade75ada.jpg"
+      }
+    }
+  },
+  {
+    "source": "mtg-underground/cards/Crystal Pioneer + test.yml",
+    "data": {
+      "front": {
+        "template": "magic/M15/Main",
+        "colors": [
+          {
+            "char": "u",
+            "name": "blue",
+            "sources": {
+              "normal": true
+            }
+          }
+        ],
+        "colorOverride": [],
+        "faceSymbol": null,
+        "name": "Crystal Pioneer",
+        "manaCost": {
+          "__type": "ManaCost",
+          "symbols": "1UU"
+        },
+        "alias": null,
+        "artImage": {
+          "__type": "image",
+          "width": 894,
+          "height": 894,
+          "cropWidth": 894,
+          "cropHeight": 631,
+          "xOffset": 0,
+          "yOffset": 185
+        },
+        "superType": "Creature",
+        "subType": "Human Scout",
+        "rulesText": "When this creature enters, return target creature to its owner's hand.\n\n{3}{U}: This creature gets +0/+3 and gains escort until end of turn. (When it attacks, target creature without escort can't be blocked this turn.)",
+        "flavorText": null,
+        "watermark": null,
+        "flagLeft": "",
+        "flagRight": "",
+        "power": "1",
+        "toughness": "1",
+        "showPT": true,
+        "rarity": "uncommon",
+        "illustrator": "Daisanvisart",
+        "autoCollectorNumber": "UU04",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "frame": "auto",
+        "artSize": "auto",
+        "crownStyle": "auto",
+        "nyxStyle": "auto",
+        "vehicleStyle": "auto",
+        "snowStyle": "auto",
+        "scrollsStyle": "auto",
+        "draftStyle": "auto",
+        "miracleStyle": "auto",
+        "ubStyle": "auto",
+        "hybridStyle": [],
+        "hybridBlendStyle": "grey",
+        "meldStyle": "none",
+        "otherFrameOptions": {
+          "avoidCoveringDevoid": true
+        },
+        "borderColor": null,
+        "symbolOrder": "standard",
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never",
+        "citationStyle": "italic"
+      },
+      "notes": "",
+      "tags": [],
+      "imageExports": {
+        "front": "Crystal Pioneer - 58ec500c.jpg"
+      },
+      "back": {
+        "template": "magic/M15/Main",
+        "colors": [
+          {
+            "char": "u",
+            "name": "blue",
+            "sources": {
+              "override": true
+            }
+          }
+        ],
+        "colorOverride": [
+          "u"
+        ],
+        "faceSymbol": null,
+        "name": "test",
+        "manaCost": {
+          "__type": "ManaCost",
+          "symbols": "3R"
+        },
+        "alias": null,
+        "artImage": {
+          "__type": "image",
+          "width": 0,
+          "height": 0,
+          "cropWidth": 0,
+          "cropHeight": 0,
+          "xOffset": 0,
+          "yOffset": 0
+        },
+        "superType": "",
+        "subType": "",
+        "rulesText": "weerqaasdf",
+        "flavorText": null,
+        "watermark": null,
+        "flagLeft": "",
+        "flagRight": "",
+        "power": "",
+        "toughness": "",
+        "showPT": "",
+        "rarity": "common",
+        "illustrator": "",
+        "autoCollectorNumber": "",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "frame": "auto",
+        "artSize": "auto",
+        "crownStyle": "auto",
+        "nyxStyle": "auto",
+        "vehicleStyle": "auto",
+        "snowStyle": "auto",
+        "scrollsStyle": "auto",
+        "draftStyle": "auto",
+        "miracleStyle": "auto",
+        "ubStyle": "auto",
+        "hybridStyle": [],
+        "hybridBlendStyle": "grey",
+        "meldStyle": "none",
+        "otherFrameOptions": {
+          "avoidCoveringDevoid": true
+        },
+        "borderColor": null,
+        "symbolOrder": "standard",
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never",
+        "citationStyle": "italic"
+      }
+    }
+  },
+  {
+    "source": "mtg-underground/cards/Forest.yml",
+    "data": {
+      "front": {
+        "template": "magic/M15/Main",
+        "colors": [
+          {
+            "char": "g",
+            "name": "green",
+            "sources": {
+              "normal": true
+            }
+          }
+        ],
+        "colorOverride": [],
+        "faceSymbol": null,
+        "name": "Forest",
+        "manaCost": {
+          "__type": "ManaCost",
+          "symbols": ""
+        },
+        "artImage": {
+          "__type": "image",
+          "width": 1217,
+          "height": 656,
+          "cropWidth": 930,
+          "cropHeight": 656,
+          "xOffset": 144,
+          "yOffset": 0
+        },
+        "superType": "Basic Land",
+        "subType": "Forest",
+        "rulesText": "",
+        "flavorText": null,
+        "watermark": "autodetect",
+        "flagLeft": "",
+        "flagRight": "",
+        "power": "",
+        "toughness": "",
+        "showPT": "",
+        "rarity": "land",
+        "illustrator": "Anton Kurbatov",
+        "autoCollectorNumber": "L01",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "frame": "auto",
+        "artSize": "auto",
+        "crownStyle": "auto",
+        "nyxStyle": "auto",
+        "vehicleStyle": "auto",
+        "snowStyle": "auto",
+        "scrollsStyle": "auto",
+        "draftStyle": "auto",
+        "miracleStyle": "auto",
+        "ubStyle": "auto",
+        "hybridStyle": [],
+        "hybridBlendStyle": "grey",
+        "meldStyle": "none",
+        "otherFrameOptions": {
+          "avoidCoveringDevoid": true
+        },
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never",
+        "citationStyle": "italic"
+      },
+      "notes": "",
+      "tags": [],
+      "imageExports": {
+        "front": "Forest - 64d900ba.jpg"
+      }
+    }
+  },
+  {
+    "source": "mtg-underground/cards/Slimy Sewerslug.yml",
+    "data": {
+      "front": {
+        "template": "magic/M15/Main",
+        "colors": [
+          {
+            "char": "b",
+            "name": "black",
+            "sources": {
+              "hybrid": true
+            }
+          },
+          {
+            "char": "g",
+            "name": "green",
+            "sources": {
+              "hybrid": true
+            }
+          }
+        ],
+        "colorOverride": [],
+        "faceSymbol": null,
+        "name": "Slimy Sewerslug",
+        "manaCost": {
+          "__type": "ManaCost",
+          "symbols": "2B/GB/G"
+        },
+        "alias": null,
+        "artImage": {
+          "__type": "image",
+          "width": 700,
+          "height": 730,
+          "cropWidth": 700,
+          "cropHeight": 494,
+          "xOffset": 0,
+          "yOffset": 129
+        },
+        "superType": "Creature",
+        "subType": "Slug",
+        "rulesText": "Rush {2} (You may cast this spell for {2} less. If you do, at the beginning of your next upkeep, sacrifice it unless you pay {2}.)\n\nClimbing (This creature can't be blocked by creatures with greater toughness.)\n\nWhen this creature enters, you may destroy target artifact creature, or target creature with barrier or retreat.",
+        "flavorText": null,
+        "watermark": null,
+        "flagLeft": "",
+        "flagRight": "",
+        "power": "3",
+        "toughness": "2",
+        "showPT": true,
+        "rarity": "rare",
+        "illustrator": "Lizzy John",
+        "autoCollectorNumber": "RZ06",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "frame": "auto",
+        "artSize": "auto",
+        "crownStyle": "auto",
+        "nyxStyle": "auto",
+        "vehicleStyle": "auto",
+        "snowStyle": "auto",
+        "scrollsStyle": "auto",
+        "draftStyle": "auto",
+        "miracleStyle": "auto",
+        "ubStyle": "auto",
+        "hybridStyle": [],
+        "hybridBlendStyle": "grey",
+        "meldStyle": "none",
+        "otherFrameOptions": {
+          "avoidCoveringDevoid": true
+        },
+        "borderColor": null,
+        "symbolOrder": "standard",
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never",
+        "citationStyle": "italic"
+      },
+      "notes": "",
+      "tags": [],
+      "imageExports": {
+        "front": "Slimy Sewerslug - 66454283.jpg"
+      }
+    }
+  },
+  {
+    "source": "mtg-underground/cards/UDG New Keywords + UDG New Keywords (cont.).yml",
+    "data": {
+      "front": {
+        "template": "magic/M20/Archetypes",
+        "name": "UDG New Keywords",
+        "rulesText": "*Barrier [cost]*: If a source would deal damage to this creature, prevent that damage unless that source's controller pays [cost]. \n*Bulwark*: Can block an additional creature.\n*Climbing*: Can't be blocked by creatures with greater toughness.\n*Deathlink*: Whenever it deals combat damage, target player loses that much life.\n*Escort*: Whenever it attacks, target creature without escort can't be blocked this turn.\n*Grind*: Whenever it deals combat damage, target player mills that many cards.\n*Nullify*: Whenever it blocks or becomes blocked by a creature, that creature loses all abilities until end of combat.\n",
+        "flavorText": null,
+        "rarity": "ad",
+        "illustrator": "",
+        "autoCollectorNumber": "A02",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never",
+        "citationStyle": "italic"
+      },
+      "notes": "",
+      "tags": [],
+      "back": {
+        "template": "magic/M20/Archetypes",
+        "name": "UDG New Keywords (cont.)",
+        "rulesText": "*Mourn*: Whenever a creature card is put into your graveyard, you gain 1 life.\n*Ravage*: It can deal excess combat damage to another creature defending player controls.\n*Riposte*: Whenever it is dealt damage by another creature, it deals that much damage back.\n*Retreat:* Whenever it becomes blocked, you may return it to its owner's hand.\n*Rush [N]*: You may cast it for N less. At the beginning of your next upkeep, sacrifice it unless you pay N.\n*Sleeper*: It can't attack unless it is modified.\n*Zeal*: Whenever you cast a creature spell, it gets +1/+1 until end of turn.",
+        "flavorText": null,
+        "rarity": "ad",
+        "illustrator": "",
+        "autoCollectorNumber": "",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "",
+        "centerText": "never",
+        "citationStyle": "italic"
+      },
+      "imageExports": {
+        "front": "UDG New Keywords + UDG New Keywords (cont.) - front - 5b587385.jpg",
+        "back": "UDG New Keywords + UDG New Keywords (cont.) - back - 03af7e5d.jpg"
+      }
+    }
+  },
+  {
+    "source": "mtg-the-pale-age/cards/Anglerfish King.yml",
+    "data": {
+      "front": {
+        "template": "magic/M15/Main",
+        "colors": [
+          {
+            "char": "u",
+            "name": "blue",
+            "sources": {
+              "normal": true
+            }
+          }
+        ],
+        "colorOverride": [],
+        "name": "Anglerfish King",
+        "manaCost": {
+          "__type": "ManaCost",
+          "symbols": "8UU"
+        },
+        "artImage": {
+          "__type": "image",
+          "width": 540,
+          "height": 553,
+          "cropWidth": 540,
+          "cropHeight": 381,
+          "xOffset": 0,
+          "yOffset": 95
+        },
+        "superType": "Creature",
+        "subType": "Leviathan",
+        "flagLeft": "",
+        "flagRight": "",
+        "power": "9",
+        "toughness": "4",
+        "showPT": true,
+        "rarity": "mythic",
+        "illustrator": "Abelardo",
+        "autoCollectorNumber": "MU01",
+        "collectorNumber": "",
+        "setCode": "",
+        "language": "",
+        "legalText": "",
+        "showFooterOverrides": false,
+        "faceSymbol": null,
+        "rulesText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\n\n{R}: Target creature attacks this turn if able.\n\n{B}: ~ gains menace until end of turn.\n\n{G}: ~ gains trample until end of turn.\n\n{W}: ~ gains first strike until end of turn.",
+        "flavorText": "\"The only light in the abyss . . . and the last you will ever see.\"",
+        "frame": "auto",
+        "artSize": "auto",
+        "crownStyle": "auto",
+        "nyxStyle": "auto",
+        "vehicleStyle": "auto",
+        "snowStyle": "auto",
+        "scrollsStyle": "auto",
+        "draftStyle": "auto",
+        "miracleStyle": "auto",
+        "ubStyle": "auto",
+        "hybridStyle": [],
+        "hybridBlendStyle": "grey",
+        "meldStyle": "none",
+        "otherFrameOptions": {
+          "avoidCoveringDevoid": true
+        },
+        "chopTop": "",
+        "chopBottom": "",
+        "maxFontSize": "13",
+        "centerText": "never"
+      },
+      "notes": "",
+      "tags": [
+        "activated-ability",
+        "cheaper-than-mv",
+        "graveyard-fuel",
+        "gains-menace",
+        "gains-trample",
+        "gains-first-strike",
+        "evasion",
+        "mana-sink",
+        "force-attacker",
+        "combat-manipulation"
+      ],
+      "imageExports": {
+        "front": "Anglerfish King - 2d3f274b.jpg"
+      }
+    }
+  }
+]
