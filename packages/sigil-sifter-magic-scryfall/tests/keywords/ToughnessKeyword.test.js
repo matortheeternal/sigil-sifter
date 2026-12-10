@@ -116,4 +116,9 @@ describe('Toughness keyword', () => {
             'Llanowar Elves', 'Soul Warden', 'Esper Sentinel'
         ]);
     });
+
+    it('throws when comparing toughness against itself', () => {
+        expect(() => sifter.filter(cards, 'tou>=toughness'))
+            .toThrowError(SearchSyntaxError, /toughness against itself/i);
+    });
 });

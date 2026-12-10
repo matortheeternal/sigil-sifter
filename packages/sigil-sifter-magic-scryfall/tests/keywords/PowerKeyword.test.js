@@ -117,4 +117,9 @@ describe('Power keyword', () => {
             'Llanowar Elves', 'Soul Warden', 'Esper Sentinel'
         ]);
     });
+
+    it('throws when comparing power against itself', () => {
+        expect(() => sifter.filter(cards, 'pow>=power'))
+            .toThrowError(SearchSyntaxError, /power against itself/i);
+    });
 });

@@ -16,6 +16,10 @@ export default class PowTouExpression extends Expression {
         this.powerMode = key === 'pow' || key === 'power';
     }
 
+    get mode() {
+        return this.powerMode ? 'power' : 'toughness';
+    }
+
     includes() {
         throw new SearchSyntaxError(
             'Includes operator is not supported for pow/tou expressions, ' +
