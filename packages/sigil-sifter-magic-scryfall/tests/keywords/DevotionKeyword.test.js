@@ -170,7 +170,7 @@ describe('Devotion keyword', () => {
 
     describe('other symbols', () => {
         it('throws', () => {
-            const invalidQueries = ['2/G', 'I', '3', 'c', '{S}', 'X', 'H/R'];
+            const invalidQueries = ['2/G', '∞', '3', 'c', '{S}', 'X', 'H/R'];
             for (const q of invalidQueries) {
                 expect(() => sifter.filter(cards, `devotion:${q}`))
                     .toThrowError(

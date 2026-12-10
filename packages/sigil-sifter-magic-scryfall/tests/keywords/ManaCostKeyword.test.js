@@ -42,7 +42,7 @@ describe('ManaCost keyword', () => {
     });
 
     it('treats infinite as greater than any generic', () => {
-        const res = sifter.filter(cards, 'm>={I}');
+        const res = sifter.filter(cards, 'm>={INF}');
         expectNotCardNames(res, ['Blightsteel Colossus']);
     });
 
