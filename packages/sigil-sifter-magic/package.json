@@ -1,6 +1,6 @@
 {
   "name": "@sigil-sifter/magic",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "description": "",
   "license": "MIT",
   "author": "mator",
@@ -14,11 +14,11 @@
     "prepublishOnly": "cp ../../LICENSE ."
   },
   "peerDependencies": {
-    "mana-scribe": "^5.0.0",
+    "mana-scribe": "^6.0.0",
     "sigil-sifter": "^1.0.0"
   },
   "devDependencies": {
-    "mana-scribe": "^5.0.0",
+    "mana-scribe": "^6.0.0",
     "sigil-sifter": "^1.0.0"
   },
   "files": [

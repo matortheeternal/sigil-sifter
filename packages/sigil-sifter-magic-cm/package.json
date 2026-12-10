@@ -1,20 +1,20 @@
 {
   "name": "@sigil-sifter/magic-cm",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "",
   "license": "MIT",
   "author": "mator",
   "type": "module",
   "main": "src/index.js",
   "peerDependencies": {
-    "mana-scribe": "^5.0.0",
+    "mana-scribe": "^6.0.0",
     "sigil-sifter": "^1.0.0",
-    "@sigil-sifter/magic": "^2.0.0"
+    "@sigil-sifter/magic": "^3.0.0"
   },
   "devDependencies": {
-    "mana-scribe": "^5.0.0",
+    "mana-scribe": "^6.0.0",
     "sigil-sifter": "^1.0.0",
-    "@sigil-sifter/magic": "^2.0.0"
+    "@sigil-sifter/magic": "^3.0.0"
   },
   "exports": {
     ".": "./src/index.js",

@@ -1,6 +1,6 @@
 {
   "name": "@sigil-sifter/magic-scryfall",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "",
   "license": "MIT",
   "author": "mator",
@@ -11,11 +11,11 @@
   },
   "peerDependencies": {
     "sigil-sifter": "^1.0.0",
-    "@sigil-sifter/magic": "^2.1.0"
+    "@sigil-sifter/magic": "^1.0.0 || ^2.0.0 || ^3.0.0"
   },
   "devDependencies": {
     "sigil-sifter": "^1.0.0",
-    "@sigil-sifter/magic": "^2.1.0"
+    "@sigil-sifter/magic": "^3.0.0"
   },
   "files": [
     "src/*",
