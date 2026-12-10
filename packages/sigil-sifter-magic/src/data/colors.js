@@ -1,15 +1,17 @@
-const color = (id, name) => ({
+import { escapeRegExp } from '../core/regExp.js';
+
+export const colorOption = (id, name) => ({
     id,
     name,
-    expr: new RegExp('^' + name + '$', 'i'),
+    expr: new RegExp('^' + escapeRegExp(name) + '$', 'i'),
     colorChars: [id]
 });
 
 export default [
-    color('W', 'White'),
-    color('U', 'Blue'),
-    color('B', 'Black'),
-    color('R', 'Red'),
-    color('G', 'Green'),
-    color('C', 'Colorless'),
+    colorOption('W', 'White'),
+    colorOption('U', 'Blue'),
+    colorOption('B', 'Black'),
+    colorOption('R', 'Red'),
+    colorOption('G', 'Green'),
+    colorOption('C', 'Colorless'),
 ];

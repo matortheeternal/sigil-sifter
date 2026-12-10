@@ -2,13 +2,12 @@ import { Expression } from 'sigil-sifter/expressions';
 
 export default class ColorExpression extends Expression {
     static match(sifter, str) {
-        return str.match(sifter.ColorExtension.colorNamesExpr)
-            || str.match(/^([wubrgc]+)/i);
+        return sifter.ColorExtension.match(str);
     }
 
     constructor(sifter, match, str) {
         super(sifter, match, str);
-        this.value = match[0];
+        this.value = match[1];
         this.colors = sifter.ColorExtension.resolveColors(this.value);
         this.colorless = this.colors.includes('C');
         if (this.colorless && this.colors.length > 1)

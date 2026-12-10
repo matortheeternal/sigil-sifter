@@ -2,8 +2,7 @@ import { Expression } from 'sigil-sifter/expressions';
 
 export default class ProducesExpression extends Expression {
     static match(sifter, str) {
-        return str.match(sifter.ColorExtension.colorNamesExpr)
-            || str.match(/^([wubrgc]+)/i);
+        return sifter.ColorExtension.match(str);
     }
 
     static parse(sifter, match, str) {
@@ -12,7 +11,7 @@ export default class ProducesExpression extends Expression {
 
     constructor(sifter, match, str) {
         super(sifter, match, str);
-        this.value = match[0];
+        this.value = match[1];
         this.colors = sifter.ColorExtension.resolveColors(this.value);
     }
 
