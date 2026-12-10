@@ -220,4 +220,11 @@ describe('Color keyword', () => {
         expect(() => sifter.filter(cards, 'c=cw'))
             .toThrowError(/cannot be both colorless and colored/i);
     });
+
+    it('compares colorless against colored cards', () => {
+        const colored = sifter.filter(cards, 'c>c');
+        expectCardNames(colored, ['Lightning Bolt', 'Grizzly Bears']);
+        expectNotCardNames(colored, ['Sol Ring', 'Black Lotus']);
+        expect(sifter.filter(cards, 'c<c')).toEqual([]);
+    });
 });

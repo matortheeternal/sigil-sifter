@@ -2,7 +2,7 @@ import Sifter from 'sigil-sifter';
 import Magic from '@sigil-sifter/magic';
 import cards from '../fixtures/cards.json' with { type: 'json' };
 import ScryfallCard from '../../src/ScryfallCard.js';
-import { expectCardNames } from '../helpers.js';
+import { expectCardNames, expectNotCardNames } from '../helpers.js';
 
 describe('Produces keyword', () => {
     let sifter;
@@ -111,5 +111,23 @@ describe('Produces keyword', () => {
             'Birds of Paradise',
             'Sol Ring'
         ]);
+    });
+
+    it('matches an exact number of produced colors', () => {
+        const res = sifter.filter(cards, 'produces=1');
+        expectCardNames(res, ['Llanowar Elves', 'Sol Ring', 'Dark Ritual']);
+        expectNotCardNames(res, ['Domri, Anarch of Bolas', 'Black Lotus']);
+    });
+
+    it('treats includes with a number like equality', () => {
+        const res = sifter.filter(cards, 'produces:2');
+        expect(res.map(card => card.name).sort())
+            .toEqual(['Domri, Anarch of Bolas', 'Savage Ventmaw']);
+    });
+
+    it('matches fewer produced colors than a number', () => {
+        const res = sifter.filter(cards, 'produces<1');
+        expectCardNames(res, ['Grizzly Bears', 'Lightning Bolt']);
+        expectNotCardNames(res, ['Sol Ring', 'Llanowar Elves']);
     });
 });
